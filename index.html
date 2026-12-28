@@ -188,12 +188,18 @@
             color: #ffffff; /* White color for links */
         }
 
+        .menu-icon { background: transparent; border: 0; color: inherit; padding: 4px; }
+        .menu-icon:focus-visible, .feature a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+        @media (max-width: 600px) {
+            .feature { display: block; width: 100%; box-sizing: border-box; margin-right: 0; }
+            .separator { display: none; }
+        }
     </style>
 </head>
 <body>
 
 <header>
-    <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+    <button type="button" class="menu-icon" aria-label="Toggle navigation" aria-expanded="false" aria-controls="menu" onclick="toggleMenu()">&#9776;</button>
     <h1>Brave Securities</h1>
     <nav>
         <ul id="menu">
@@ -260,7 +266,8 @@
         var menu = document.getElementById('menu');
         menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
         menuIcon.classList.toggle('clicked'); // Toggle the 'clicked' class on the menu icon
-        menu.classList.toggle('open'); // Toggle the 'open' class on the menu
+        const open = menu.classList.toggle('open');
+        menuIcon.setAttribute('aria-expanded', String(open));
     }
 </script>
 
